@@ -1,55 +1,340 @@
-.App {
-  text-align: center;
+
+/* Main character */
+
+.char-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+.char-body {
+    position: relative;
+    width: 400px;
+    height: 650px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+/* General body part */
+
+.body-part {
+    position: absolute;
+    box-sizing: border-box;
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+.body-part-children {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
 }
 
-.App-link {
-  color: #61dafb;
+.body-part-children > .body-part {
+    pointer-events: auto;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-
-  to {
-    transform: rotate(360deg);
-  }
+.body-part-visual {
+    position: absolute;
+    inset: 0;
+    background: #b7a08a;
+    border: 2px solid #6d5949;
+    border-radius: 12px;
+    cursor: pointer;
+    box-sizing: border-box;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: background 0.15s;
 }
 
-.torso-container {
-  position: absolute;
-  top: 100px;
-  left: 100px;
+.body-part-visual:hover {
+    background: #d3b99e;
 }
 
-.torso {
-  display: flex;
-  position: relative;
-  width: 100px;
-  height: 200px;
-  background-color: bisque;
-
+.body-part-visual.selected {
+    background: #e4c18c;
+    border-color: orange;
 }
 
+.body-part-name,
+.body-part-hp {
+    position: absolute;
+    font-size: 10px;
+    color: #222;
+    pointer-events: none;
+}
+
+.body-part-name {
+    top: 3px;
+}
+
+.body-part-hp {
+    bottom: 3px;
+}
+
+.destroyed .body-part-visual {
+    background: #555;
+    border-color: #222;
+}
+
+.destroyed-label {
+    color: red;
+    font-weight: bold;
+}
+
+/* Torso */
+
+.body-part.torso {
+    position: relative;
+    width: 120px;
+    height: 190px;
+}
+
+/* Neck */
+
+.body-part.neck {
+    width: 35px;
+    height: 30px;
+    top: -25px;
+    left: 42px;
+}
+
+/* Head */
+
+.body-part.head {
+    width: 65px;
+    height: 80px;
+    top: -85px;
+    left: -15px;
+}
+
+.body-part.eye {
+    width: 10px;
+    height: 10px;
+    top: 30px;
+}
+
+.body-part.eye.left {
+    left: 15px;
+}
+
+.body-part.eye.right {
+    right: 15px;
+}
+
+.body-part.ear {
+    width: 10px;
+    height: 20px;
+    top: 30px;
+}
+
+.body-part.ear.left {
+    left: -8px;
+}
+
+.body-part.ear.right {
+    right: -8px;
+}
+
+.body-part.nose {
+    width: 8px;
+    height: 15px;
+    top: 40px;
+    left: 28px;
+}
+
+.body-part.mouth {
+    width: 20px;
+    height: 5px;
+    top: 60px;
+    left: 22px;
+}
+
+/* Arms */
+
+.body-part.left_arm,
+.body-part.right_arm {
+    width: 35px;
+    height: 90px;
+    top: 10px;
+}
+
+.body-part.left_arm {
+    left: -45px;
+}
+
+.body-part.right_arm {
+    right: -45px;
+}
+
+/* Forearms */
+
+.body-part.forearm {
+    width: 28px;
+    height: 75px;
+    top: 85px;
+    left: 3px;
+}
+
+/* Hands */
+
+.body-part.hand {
+    width: 35px;
+    height: 30px;
+    top: 70px;
+    left: -4px;
+}
+
+/* Fingers */
+
+.body-part.finger {
+    width: 6px;
+    height: 18px;
+    bottom: -15px;
+}
+
+.body-part.finger:nth-child(1) {
+    left: 0;
+}
+
+.body-part.finger:nth-child(2) {
+    left: 7px;
+}
+
+.body-part.finger:nth-child(3) {
+    left: 14px;
+}
+
+.body-part.finger:nth-child(4) {
+    left: 21px;
+}
+
+.body-part.finger:nth-child(5) {
+    left: 28px;
+}
+
+/* Legs */
+
+.body-part.left_leg,
+.body-part.right_leg {
+    width: 40px;
+    height: 130px;
+    top: 185px;
+}
+
+.body-part.left_leg {
+    left: 10px;
+}
+
+.body-part.right_leg {
+    right: 10px;
+}
+
+/* Feet */
+
+.body-part.foot {
+    width: 45px;
+    height: 25px;
+    top: 125px;
+    left: -3px;
+}
+
+/* Internal organs */
+
+.body-part.heart {
+    width: 22px;
+    height: 22px;
+    top: 35px;
+    left: 65px;
+    z-index: 2;
+}
+
+.body-part.lungs {
+    width: 55px;
+    height: 45px;
+    top: 30px;
+    left: 30px;
+}
+
+.body-part.left_kidney,
+.body-part.right_kidney {
+    width: 15px;
+    height: 25px;
+    top: 100px;
+}
+
+.body-part.left_kidney {
+    left: 20px;
+}
+
+.body-part.right_kidney {
+    right: 20px;
+}
+
+/* Additional parts */
+
+.body-part.left_wing {
+    width: 90px;
+    height: 150px;
+    left: -100px;
+    top: 10px;
+    transform: rotate(15deg);
+}
+
+.body-part.right_wing {
+    width: 90px;
+    height: 150px;
+    right: -100px;
+    top: 10px;
+    transform: rotate(-15deg);
+}
+
+.body-part.tail {
+    width: 25px;
+    height: 100px;
+    left: 45px;
+    bottom: -90px;
+}
+
+/* Action panel */
+
+.body-part-actions {
+    position: absolute;
+    z-index: 1000;
+    left: calc(100% + 15px);
+    top: 0;
+    width: 220px;
+    padding: 12px;
+    background: #252525;
+    color: white;
+    border: 1px solid #555;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px #0005;
+}
+
+.body-part-actions input {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    margin: 5px 0;
+    padding: 6px;
+}
+
+.body-part-actions button {
+    cursor: pointer;
+    margin: 3px;
+}
+
+.actions-header {
+    display: flex;
+    justify-content: space-between;
+}
+
+.action-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 5px;
+    margin: 5px 0;
+    font-size: 12px;
+}

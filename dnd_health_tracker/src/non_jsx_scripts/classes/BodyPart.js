@@ -77,8 +77,11 @@ class BodyPart {
     }
 
     damage(amount = 1) {
-        this.hp -= amount
-        if (this.hp <= 0) {
+        if (this.isDestroyed || amount <= 0) return
+
+        this.hp = Math.max(0, this.hp - amount)
+
+        if (this.hp === 0) {
             this.isDestroyed = true
         }
     }
@@ -454,11 +457,11 @@ class Forearm extends BodyPart {
         partType = PartTypeEnum.FOREARM,
         race = RacesEnum.HUMAN,
         orientation = null,
-        injuries = [], 
+        injuries = [],
         generateFullBody
     } = {}) {
         super({ hp, name, partType, race, orientation, injuries })
-        if(generateFullBody){
+        if (generateFullBody) {
             this.hand = this.addChild(new Hand({
                 race,
                 orientation,
