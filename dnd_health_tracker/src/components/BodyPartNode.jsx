@@ -35,9 +35,9 @@ export const BodyPartNode = ({ part }) => {
                 onClick={handleClick}
                 data-part-type={part.partType}
             >
-                <span className="body-part-name">
+                {/* <span className="body-part-name">
                     {part.name}
-                </span>
+                </span> */}
 
                 <span className="body-part-hp">
                     {part.hp}/{part.maxHp}
@@ -45,7 +45,7 @@ export const BodyPartNode = ({ part }) => {
 
                 {part.isDestroyed && (
                     <span className="destroyed-label">
-                        Destroyed
+                        X
                     </span>
                 )}
             </div>

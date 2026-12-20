@@ -1,4 +1,3 @@
-
 /* Main character */
 
 .char-box {
@@ -29,7 +28,7 @@
     pointer-events: none;
 }
 
-.body-part-children > .body-part {
+.body-part-children>.body-part {
     pointer-events: auto;
 }
 
@@ -239,6 +238,34 @@
     left: -3px;
 }
 
+/* Toes */
+
+.body-part.toe {
+    width: 8px;
+    height: 8px;
+    bottom: -8px;
+}
+
+.body-part.toe:nth-child(1) {
+    left: 0;
+}
+
+.body-part.toe:nth-child(2) {
+    left: 8px;
+}
+
+.body-part.toe:nth-child(3) {
+    left: 16px;
+}
+
+.body-part.toe:nth-child(4) {
+    left: 24px;
+}
+
+.body-part.toe:nth-child(5) {
+    left: 32px;
+}
+
 /* Internal organs */
 
 .body-part.heart {
@@ -279,6 +306,7 @@
     left: -100px;
     top: 10px;
     transform: rotate(15deg);
+    z-index: -1;
 }
 
 .body-part.right_wing {
