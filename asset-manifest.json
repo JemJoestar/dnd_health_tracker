@@ -1,0 +1,15 @@
+{
+  "files": {
+    "main.css": "/dnd_health_tracker/static/css/main.3ae369a4.css",
+    "main.js": "/dnd_health_tracker/static/js/main.b9b59ab9.js",
+    "static/js/453.9f724a3d.chunk.js": "/dnd_health_tracker/static/js/453.9f724a3d.chunk.js",
+    "index.html": "/dnd_health_tracker/index.html",
+    "main.3ae369a4.css.map": "/dnd_health_tracker/static/css/main.3ae369a4.css.map",
+    "main.b9b59ab9.js.map": "/dnd_health_tracker/static/js/main.b9b59ab9.js.map",
+    "453.9f724a3d.chunk.js.map": "/dnd_health_tracker/static/js/453.9f724a3d.chunk.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.3ae369a4.css",
+    "static/js/main.b9b59ab9.js"
+  ]
+}
